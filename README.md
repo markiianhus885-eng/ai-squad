@@ -45,39 +45,45 @@ flowchart LR
 
 ```text
 /ai-squad:squad Compare the 3 cheapest CRM tools for a 5-person team and prepare a PDF + spreadsheet
-/ai-squad:lang  pl          # pl | en | uk
+/ai-squad:lang  pl          # pl | en | uk | auto
 ```
 
 You get a live terminal readout:
 
 ```text
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃  ◈ A I · S Q U A D            verified multi-agent pipeline ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
- ✔ PLAN ─▶ ✔ RESEARCH ─▶ ◉ VERIFY ─▶ ○ EXECUTE ─▶ ○ FINAL
- ██████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.2
+ ▸ Compare the 3 cheapest CRM tools for a 5-person team and…
 
-╭─ ◬ VERIFIER ▸ RESEARCH ───────────────────────────────────╮
-│ VERDICT  PASS    SCORE  ██████████████████░░  92%          │
-│ ✔ 11 confirmed   ✗ 1 issue                                │
-│ ✗ [FAKE-PROMO] "Best price guaranteed" is an affiliate ad │
-╰───────────────────────────────────────────────────────────╯
+ ✔ PLAN  ·  ✔ RESEARCH  ·  ◉ VERIFY  ·  ○ EXECUTE  ·  ○ FINAL
+ ━━━━━━━━━━━━━━━━━━━━━━━━────────────────────────────────────  40%
+
+ ╭─ ◬ VERIFIER · RESEARCH
+ │  PASS  ▰▰▰▰▰▰▰▰▰▱  92%  ·  11/12 confirmed
+ │  ✗ drop  FAKE-PROMO  "Best price guaranteed" — affiliate ad, not a fact
+ ╰─
+
+ ━━ ✔ DONE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 11/12 verified  ·  1 repair loop  ·  checks 2/2 PASS  ·  2 files
 ```
+
+Deliverables land in `./ai-squad-output/<date>-<task>/`.
 
 ## Safety
 
-- The Verifier has **no write/send tools** — it can only read and judge.
-- The Executor only creates **drafts and proposals**. Emails are sent and calendar events created **only after you explicitly confirm** each action.
-- At most **2 repair loops** per check; if something can't be verified, the report says so honestly.
+- **Hard guard, not just a prompt.** A bundled `PreToolUse` hook blocks every squad agent from irreversible actions — send, reply, forward, delete, publish, post, book, pay, create calendar events. Drafts are allowed. Your own Claude Code usage outside the squad is not affected.
+- The Verifier has **no write/send tools** at all — it can only read and judge.
+- Irreversible actions are performed only by the orchestrator, **after you confirm each one** (with recipient, subject, date and time zone shown).
+- At most **2 repair loops** per check; anything that couldn't be verified is listed honestly in the report.
 
 ## Languages
 
-`/ai-squad:lang pl|en|uk` — all UI text and agent output switch language. The setting is stored in `~/.claude/ai-squad/lang`.
+`/ai-squad:lang pl|en|uk` — all UI text and agent output switch language. `auto` (default) follows the language you write each task in.
 
 ## Notes
 
 - Quality of fact-checking depends on web access; sources that can't be opened are reported as `SOURCE UNREACHABLE`, not silently accepted.
-- Gmail/Calendar/PDF/XLSX steps use whatever connectors and skills you have available in Claude Code.
+- Gmail/Calendar/PDF/XLSX steps use whatever connectors, skills and tools you have (e.g. Gmail connector, Python, LibreOffice). Without an email connector, the email is saved as a `.eml.md` file.
+- The Verifier runs on your session model (best judgment); the other agents run on Sonnet to keep cost down.
 
 ## License
 

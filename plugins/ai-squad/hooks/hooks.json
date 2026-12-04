@@ -1,0 +1,8 @@
+{
+  "description": "AI-Squad guard: blocks irreversible external actions by squad agents",
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "mcp__.*", "hooks": [ { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\"", "timeout": 10 } ] }
+    ]
+  }
+}

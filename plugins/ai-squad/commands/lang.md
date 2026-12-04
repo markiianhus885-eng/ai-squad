@@ -1,10 +1,15 @@
 ---
-description: Change AI-Squad language (pl / en / uk)
-argument-hint: "pl | en | uk"
-allowed-tools: Bash(mkdir:*), Bash(printf:*), Bash(cat:*)
+description: Set AI-Squad language — pl / en / uk / auto
+argument-hint: "pl | en | uk | auto"
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/scripts/squad-lang:*)
 ---
 
-Set the AI-Squad language to `$1`.
+Requested: `$ARGUMENTS`
+Current: !`"${CLAUDE_PLUGIN_ROOT}/scripts/squad-lang" get`
 
-- If `$1` is one of `pl`, `en`, `uk`: run `mkdir -p ~/.claude/ai-squad && printf '%s' '$1' > ~/.claude/ai-squad/lang`, then confirm in that language with one short line, e.g. `◈ AI·SQUAD ▸ język: polski` / `◈ AI·SQUAD ▸ language: English` / `◈ AI·SQUAD ▸ мова: українська`.
-- Otherwise: show the current language (`cat ~/.claude/ai-squad/lang 2>/dev/null || echo pl`) and the usage `/ai-squad:lang pl|en|uk`.
+- If the requested value is exactly `pl`, `en`, `uk` or `auto`: run `"${CLAUDE_PLUGIN_ROOT}/scripts/squad-lang" set <value>` with Bash, then print one line in that language:
+  - pl: `◈ AI·SQUAD ▸ język: polski`
+  - en: `◈ AI·SQUAD ▸ language: English`
+  - uk: `◈ AI·SQUAD ▸ мова: українська`
+  - auto: `◈ AI·SQUAD ▸ language: auto (follows each task)`
+- Otherwise do not run anything; print the current value and the usage: `◈ AI·SQUAD ▸ /ai-squad:lang pl | en | uk | auto`.

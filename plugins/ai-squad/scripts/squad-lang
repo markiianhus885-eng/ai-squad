@@ -1,0 +1,15 @@
+#!/bin/sh
+# AI-Squad language setting: squad-lang get | squad-lang set <pl|en|uk|auto>
+D="${CLAUDE_PLUGIN_DATA:-$HOME/.claude/ai-squad}"
+F="$D/lang"
+case "$1" in
+  set)
+    case "$2" in
+      pl|en|uk) mkdir -p "$D" && printf '%s\n' "$2" > "$F" && echo "$2" ;;
+      auto) rm -f "$F" && echo auto ;;
+      *) echo "invalid: use pl | en | uk | auto" >&2; exit 2 ;;
+    esac ;;
+  *)
+    v=$(head -c 2 "$F" 2>/dev/null)
+    case "$v" in pl|en|uk) echo "$v" ;; *) echo "auto" ;; esac ;;
+esac

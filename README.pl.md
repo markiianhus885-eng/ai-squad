@@ -32,14 +32,33 @@ Pojedyncze AI odpowiada szybko, ale czasem z pewnością siebie zmyśla. **AI-Sq
 
 ```text
 /ai-squad:squad Porównaj 3 najtańsze CRM dla 5 osób i przygotuj PDF oraz arkusz
-/ai-squad:lang  pl          # pl | en | uk
+/ai-squad:lang  pl          # pl | en | uk | auto
 ```
+
+```text
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.2
+ ▸ Porównaj 3 najtańsze CRM dla 5 osób i przygotuj PDF oraz…
+
+ ✔ PLAN  ·  ✔ BADANIE  ·  ◉ WERYFIKACJA  ·  ○ WYKONANIE  ·  ○ KONTROLA
+ ━━━━━━━━━━━━━━━━━━━━━━━━────────────────────────────────────  40%
+
+ ╭─ ◬ KRYTYK · BADANIE
+ │  PASS  ▰▰▰▰▰▰▰▰▰▱  92%  ·  11/12 potwierdzone
+ │  ✗ drop  FAKE-PROMO  "Best price guaranteed" — reklama afiliacyjna, nie fakt
+ ╰─
+
+ ━━ ✔ GOTOWE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 11/12 zweryfikowane  ·  1 pętla poprawek  ·  kontrole 2/2 PASS  ·  2 pliki
+```
+
+Gotowe pliki trafiają do `./ai-squad-output/<data>-<zadanie>/`. `auto` (domyślnie) — język taki, w jakim piszesz zadanie.
 
 ## Bezpieczeństwo
 
-- Krytyk **nie ma narzędzi do zapisu ani wysyłania**. Tylko czyta i ocenia.
-- Wykonawca tworzy wyłącznie **szkice i propozycje**. Mail wychodzi, a wydarzenie powstaje **dopiero po Twoim wyraźnym potwierdzeniu**.
-- Maksymalnie **2 pętle poprawek** na kontrolę. Jeśli czegoś nie da się zweryfikować, raport mówi o tym wprost.
+- **Twarda blokada, nie tylko prośba w poleceniu.** Wbudowany hook `PreToolUse` nie pozwala żadnemu agentowi zespołu wysłać, odpowiedzieć, przekazać, usunąć, opublikować, zarezerwować ani dodać wydarzenia. Szkice są dozwolone. Twoja zwykła praca w Claude Code poza zespołem nie jest ograniczana.
+- Krytyk **w ogóle nie ma narzędzi do zapisu ani wysyłania**. Tylko czyta i ocenia.
+- Nieodwracalne akcje wykonuje wyłącznie orkiestrator, **po Twoim potwierdzeniu każdej z nich** (z odbiorcą, tematem, datą i strefą czasową).
+- Maksymalnie **2 pętle poprawek** na kontrolę. Wszystko, czego nie dało się zweryfikować, jest uczciwie wypisane w raporcie.
 
 ## Licencja
 
