@@ -1,0 +1,23 @@
+{
+  "name": "ai-squad",
+  "description": "A squad of 4 AI agents (Planner, Researcher, Verifier, Executor) with double fact-checking. Futuristic terminal UI. PL / EN / UK.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "multi-agent",
+    "research",
+    "fact-check",
+    "verifier",
+    "planner",
+    "pdf",
+    "xlsx",
+    "polski",
+    "українська"
+  ],
+  "author": {
+    "name": "markiianhus885-eng"
+  },
+  "homepage": "https://github.com/markiianhus885-eng/ai-squad",
+  "repository": "https://github.com/markiianhus885-eng/ai-squad"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-squad",
+  "description": "AI-Squad: a verified multi-agent pipeline for Claude Code (Planner → Researcher → Verifier → Executor → Verifier).",
+  "owner": {
+    "name": "markiianhus885-eng"
+  },
+  "plugins": [
+    {
+      "name": "ai-squad",
+      "description": "A squad of 4 AI agents: Planner, Researcher, Verifier (hallucination hunter) and Executor (PDF, XLSX, email, calendar). Every result is fact-checked twice before it reaches you. PL / EN / UK.",
+      "source": "./plugins/ai-squad",
+      "category": "productivity"
+    }
+  ]
+}
