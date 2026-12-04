@@ -8,8 +8,14 @@
   "plugins": [
     {
       "name": "ai-squad",
-      "description": "A squad of 4 AI agents: Planner, Researcher, Verifier (hallucination hunter) and Executor (PDF, XLSX, email, calendar). Every result is fact-checked twice before it reaches you. PL / EN / UK.",
+      "description": "A squad of 4 AI agents: Planner, Researcher, Verifier (hallucination & fake-promo hunter) and Executor (PDF, XLSX, email, calendar). Every result is fact-checked twice. --fast / --deep modes, /compare. PL / EN / UK.",
       "source": "./plugins/ai-squad",
+      "category": "productivity"
+    },
+    {
+      "name": "ai-squad-live",
+      "description": "Optional live progress band for AI-Squad: which agent is working right now, stage tracker, sources opened, facts found, verdict, elapsed time. Needs a recent Claude Code with mod support.",
+      "source": "./plugins/ai-squad-live",
       "category": "productivity"
     }
   ]

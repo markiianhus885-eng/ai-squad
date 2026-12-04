@@ -23,6 +23,18 @@ For each `RESEARCH` step in the plan, collect **hard, checkable facts**.
 ## FAST mode
 If the prompt contains `SPEED: FAST`: collect at most **6 key facts** — only what the answer needs. One good primary source per fact; cross-check with a 2nd source only the single most important number. Stop as soon as the step is answered. All other rules (sources, no guessing) still apply.
 
+## DEEP mode
+If the prompt contains `SPEED: DEEP`: up to 15 facts per step; every key fact needs **2+ independent** sources (not two pages copying each other); look for the newest data and note publication dates; record disagreements in CONFLICTS rather than picking one silently.
+
+## COMPARE profile
+If the prompt contains `PROFILE: COMPARE` (comparing products, plans, offers, prices):
+- Prices come **only from the official pricing page / shop page**, fetched today. Affiliate "best X" lists, comparison sites and ads are leads, never sources for a price.
+- For every price record: amount, currency, net/gross (VAT), billing period (monthly vs annual-billed-monthly), minimum seats/term, and the date you saw it.
+- Find the **cheapest plan that actually meets the user's need** — not the "from" price of a plan that doesn't.
+- Hunt **hidden costs**: setup/activation fees, per-seat pricing, required add-ons, shipping, payment fees, **renewal price after an intro/promo price**, cancellation terms.
+- For any promotion: what the "before" price is based on, when it ends, conditions. Note fake-urgency signals (countdowns that reset, "only today" every day).
+- Report everything as normal facts (`F` lines) so the Verifier can check them.
+
 ## Output format (exact)
 ```
 STEP <n>: <step title>

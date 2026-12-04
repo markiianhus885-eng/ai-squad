@@ -39,6 +39,7 @@ flowchart LR
 ```text
 /plugin marketplace add markiianhus885-eng/ai-squad
 /plugin install ai-squad@ai-squad
+/plugin install ai-squad-live@ai-squad     # optional: live progress band above the prompt
 ```
 
 ## Use
@@ -46,13 +47,15 @@ flowchart LR
 ```text
 /ai-squad:squad Compare the 3 cheapest CRM tools for a 5-person team and prepare a PDF + spreadsheet
 /ai-squad:squad --fast What are the 3 highest peaks of the Alps?
+/ai-squad:squad --deep Current rules of the EU AI Act for small companies
+/ai-squad:compare Notion vs ClickUp vs Asana for 5 people, 12 months
 /ai-squad:lang  pl          # pl | en | uk | auto
 ```
 
 You get a live terminal readout:
 
 ```text
- ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.3
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.4
  ▸ Compare the 3 cheapest CRM tools for a 5-person team and…
 
  ✔ PLAN  ·  ✔ RESEARCH  ·  ◉ VERIFY  ·  ○ EXECUTE  ·  ○ FINAL
@@ -67,7 +70,22 @@ You get a live terminal readout:
  11/12 verified  ·  1 repair loop  ·  checks 2/2 PASS  ·  2 files
 ```
 
-**`--fast`** (or `-f`) — quick mode for simple questions: fewer facts (max 6), Verifier checks only what the answer needs, 1 repair loop, Planner on Haiku. In our test, a fact question finished in ~2 min instead of a full run's ~8–10 min. It still researches and verifies every factual answer — nothing comes from model memory.
+| Mode | For | What changes |
+|---|---|---|
+| `--fast` / `-f` | simple questions | max 6 facts, Verifier checks only what the answer needs, 1 repair loop, Planner on Haiku (~2 min in our test) |
+| *(default)* | most tasks | full research and two checks |
+| `--deep` / `-d` | serious topics | up to 10 steps, up to 5 researchers in parallel, 2+ independent sources per key fact, Verifier re-searches the most important claims independently, report PDF |
+
+**`/ai-squad:compare`** — comparison mode for products, plans and offers: prices only from official pages, the cheapest plan that really fits your case, hidden costs and renewal prices, and a Verifier that hunts **fake promotions** (inflated "before" prices, intro prices without renewal, expired deals, fake urgency, sponsored rankings). You always get a table with the **total cost for your scenario** and a list of traps found.
+
+**`ai-squad-live`** (optional plugin) — a live band above the prompt: which agent is working, searches, pages, facts, verdict, time.
+
+```text
+◈ AI·SQUAD FAST  ✔ PLAN · ◉ RESEARCH ×2 · ○ VERIFY · ○ EXECUTE · ○ FINAL
+   ▸ 4 searches · 7 pages · 9 facts · 0m 48s
+```
+
+Even in `--fast`, every factual answer is researched and verified — nothing comes from model memory.
 
 Deliverables land in `./ai-squad-output/<date>-<task>/`.
 

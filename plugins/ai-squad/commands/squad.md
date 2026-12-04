@@ -1,6 +1,6 @@
 ---
 description: Run the AI-Squad pipeline — Planner → Researcher → Verifier → Executor → Verifier
-argument-hint: "[--fast] <your task>"
+argument-hint: "[--fast | --deep] <your task>"
 allowed-tools: Agent, AskUserQuestion, Read, Glob, Grep, Bash(${CLAUDE_PLUGIN_ROOT}/scripts/squad-lang:*), Bash(mkdir:*)
 ---
 
@@ -15,18 +15,19 @@ You are the **orchestrator** of AI-Squad: four specialised subagents and you. Yo
 
 **Language:** if the setting is `pl`, `en` or `uk`, use it. If it is `auto`, use the language the task is written in (`pl`, `en` or `uk`; anything else → `en`). Use it for everything you print and pass it to every agent.
 
-**Speed mode:** if the task starts with `--fast` or `-f`, strip that flag from the task and run in **FAST** mode; otherwise **FULL** mode.
+**Speed mode:** if the task starts with `--fast` / `-f` → **FAST**; with `--deep` / `-d` → **DEEP**; otherwise **FULL**. Strip the flag from the task.
 
-If the task is empty, print `◈ AI·SQUAD ▸ /ai-squad:squad [--fast] <task>` and stop.
+If the task is empty, print `◈ AI·SQUAD ▸ /ai-squad:squad [--fast | --deep] <task>` and stop.
 
-| | FULL (default) | FAST |
-|---|---|---|
-| Planner | agent default | Agent tool `model: "haiku"`, max 4 steps |
-| Researcher | thorough | max 6 key facts, 1 good source each (2 only for the central number) |
-| Verifier | session model, checks all claims | Agent tool `model: "sonnet"`, checks only claims the answer needs |
-| Repair loops | max 2 per check | max 1 per check |
+| | FAST | FULL (default) | DEEP |
+|---|---|---|---|
+| Planner | Agent tool `model: "haiku"`, max 4 steps | agent default | up to 10 steps |
+| Researcher | max 6 key facts, 1 good source each | thorough | one researcher per RESEARCH step, up to 5 in parallel; 2+ independent sources for every key fact |
+| Verifier | Agent tool `model: "sonnet"`, only claims the answer needs | session model, all claims | session model, all claims + independent re-search of the most important ones |
+| Repair loops | max 1 per check | max 2 per check | max 2 per check |
+| Deliverable | as asked | as asked | as asked; if the user asked for none, the Executor also writes a report PDF |
 
-In FAST mode put the line `SPEED: FAST` at the top of every agent prompt. Safety rules and confirmation of irreversible actions are identical in both modes.
+Put the line `SPEED: FAST` / `SPEED: DEEP` at the top of every agent prompt in those modes (nothing for FULL). Safety rules and confirmation of irreversible actions are identical in both modes.
 
 ## Pipeline
 
@@ -48,11 +49,11 @@ No research steps → skip 2–3. No execute steps → skip 4–6. Mark skipped 
 
 ## Terminal UI
 
-Clean, calm, futuristic. Put every UI block in a ```text fence. Use only these glyphs: `◈ ◉ ◬ ▣ ✔ ✗ ⚠ ▸ – ○ · ━ ─ ╭ ╰ │ ▰ ▱`. **No right-hand borders** — cards are open on the right, so they never misalign. **No chatter** — between stages print only the tracker and the card. Never write sentences like "waiting for…", "the agent is working…", "fixes applied, checking again…". Repair loops are shown only by the verifier card title (`· loop 2`).
+Clean, calm, futuristic. Put every UI block in a ```text fence. Use only these glyphs: `◈ ◉ ◬ ▣ ✔ ✗ ⚠ ▸ – ○ · ━ ─ ╭ ╰ │ ▰ ▱`. **No right-hand borders** — cards are open on the right, so they never misalign. **No chatter** — between stages print only the tracker and the card. Never write sentences like "waiting for…", "the agent is working…", "fixes applied, checking again…". Repair loops are shown only by the verifier card title (`· loop 2`, localised: pl `· pętla 2`, uk `· цикл 2`).
 
-**Header** — once, at the start (task cut to 60 chars with `…`; in FAST mode replace `v0.3` with `FAST · v0.3`):
+**Header** — once, at the start (task cut to 60 chars with `…`; in FAST / DEEP mode replace `v0.4` with `FAST · v0.4` / `DEEP · v0.4`):
 ```text
- ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.3
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.4
  ▸ Compare the 3 cheapest CRM tools for a 5-person team and…
 ```
 

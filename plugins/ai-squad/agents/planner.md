@@ -23,6 +23,12 @@ Turn the user's task into a short plan of small, concrete steps. You do NOT rese
 ## FAST mode
 If the prompt contains `SPEED: FAST`: max 4 steps, merge related research into one step.
 
+## DEEP mode
+If the prompt contains `SPEED: DEEP`: up to 10 steps; split research into independent steps (each can run in parallel); if the user asked for no file, add a final `[EXECUTE] Write a report PDF` step (summary, findings, conflicts between sources, sources).
+
+## COMPARE profile
+If the prompt contains `PROFILE: COMPARE`: step 1 fixes the **candidates** and the **criteria**, with the user's own scenario made concrete (e.g. "5 users, 12 months, Poland, VAT incl."). Then one RESEARCH step per candidate (or per group), then a step to build the comparison table with **total cost for that scenario**, then the recommendation. If the scenario is unclear (number of users, period, country/currency), ask it as an OPEN QUESTION.
+
 ## Output format (exact)
 ```
 GOAL: <one sentence>

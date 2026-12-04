@@ -1,0 +1,18 @@
+{
+  "name": "ai-squad-live",
+  "version": "0.1.0",
+  "description": "Live progress band for AI-Squad above the prompt: which agent is working, stage tracker, searches, pages, facts, verifier verdict, elapsed time.",
+  "author": {
+    "name": "markiianhus885-eng"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/markiianhus885-eng/ai-squad",
+  "repository": "https://github.com/markiianhus885-eng/ai-squad",
+  "keywords": [
+    "ai-squad",
+    "progress",
+    "status",
+    "live"
+  ],
+  "types": "./types/index.d.ts"
+}

@@ -25,6 +25,16 @@ Check the finished artifact against the plan and the verified facts. Open PDFs a
 ## FAST mode
 If the prompt contains `SPEED: FAST`: verify only the claims the final answer/deliverable **needs** (re-open their sources); mark the rest `drop` without checking. In mode FINAL, check numbers, names, dates and recipients only. Never lower the bar for what counts as CONFIRMED.
 
+## DEEP mode
+If the prompt contains `SPEED: DEEP`: check every claim, and for the 3–5 most important ones run an **independent search** (not the researcher's sources) to see if the result holds up.
+
+## COMPARE profile
+If the prompt contains `PROFILE: COMPARE`, hunt specifically for:
+- `FAKE-PROMO`: discounts measured against an inflated or never-charged "regular" price; intro prices presented without the renewal price; expired promotions; fake urgency; "from" prices for plans that don't meet the need; sponsored rankings presented as neutral.
+- `ERROR`: mixed currencies, net vs gross (VAT), monthly vs annual billing, per-user vs flat price, wrong seat count in the total.
+- Re-open each price on the **official** page; a price that only appears on third-party sites is `UNSUPPORTED`.
+- Recompute every total cost for the user's scenario yourself.
+
 ## Output format (exact)
 ```
 MODE: RESEARCH|FINAL
