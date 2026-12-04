@@ -32,11 +32,12 @@ Pojedyncze AI odpowiada szybko, ale czasem z pewnością siebie zmyśla. **AI-Sq
 
 ```text
 /ai-squad:squad Porównaj 3 najtańsze CRM dla 5 osób i przygotuj PDF oraz arkusz
+/ai-squad:squad --fast Jakie są 3 najwyższe szczyty Alp?
 /ai-squad:lang  pl          # pl | en | uk | auto
 ```
 
 ```text
- ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.2
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.3
  ▸ Porównaj 3 najtańsze CRM dla 5 osób i przygotuj PDF oraz…
 
  ✔ PLAN  ·  ✔ BADANIE  ·  ◉ WERYFIKACJA  ·  ○ WYKONANIE  ·  ○ KONTROLA
@@ -50,6 +51,8 @@ Pojedyncze AI odpowiada szybko, ale czasem z pewnością siebie zmyśla. **AI-Sq
  ━━ ✔ GOTOWE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  11/12 zweryfikowane  ·  1 pętla poprawek  ·  kontrole 2/2 PASS  ·  2 pliki
 ```
+
+**`--fast`** (lub `-f`) to tryb szybki do prostych pytań: najwyżej 6 faktów, krytyk sprawdza tylko to, czego potrzebuje odpowiedź, 1 pętla poprawek, planista na Haiku. W naszym teście pytanie o fakty zajęło ok. 2 minuty zamiast 8–10 minut pełnego przebiegu. Każda odpowiedź z faktami nadal jest wyszukana i sprawdzona, nic nie pochodzi z pamięci modelu.
 
 Gotowe pliki trafiają do `./ai-squad-output/<data>-<zadanie>/`. `auto` (domyślnie) — język taki, w jakim piszesz zadanie.
 

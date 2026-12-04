@@ -1,7 +1,7 @@
 {
   "name": "ai-squad",
   "description": "A squad of 4 AI agents (Planner, Researcher, Verifier, Executor) with double fact-checking. Futuristic terminal UI. PL / EN / UK.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "keywords": [
     "agents",

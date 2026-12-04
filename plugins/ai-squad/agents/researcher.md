@@ -20,6 +20,9 @@ For each `RESEARCH` step in the plan, collect **hard, checkable facts**.
 6. Separate **facts** from **your interpretation**.
 7. Write in the language given in the prompt (`pl`, `en`, `uk`).
 
+## FAST mode
+If the prompt contains `SPEED: FAST`: collect at most **6 key facts** — only what the answer needs. One good primary source per fact; cross-check with a 2nd source only the single most important number. Stop as soon as the step is answered. All other rules (sources, no guessing) still apply.
+
 ## Output format (exact)
 ```
 STEP <n>: <step title>

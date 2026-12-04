@@ -22,6 +22,9 @@ Check the finished artifact against the plan and the verified facts. Open PDFs a
 - Nothing was added that nobody verified. Nothing from the plan is missing.
 - Format/recipient/date/time-zone/currency are right. Email: correct recipients, no leaked internal info, tone OK. Spreadsheet: formulas and totals recompute correctly. PDF: opened and readable.
 
+## FAST mode
+If the prompt contains `SPEED: FAST`: verify only the claims the final answer/deliverable **needs** (re-open their sources); mark the rest `drop` without checking. In mode FINAL, check numbers, names, dates and recipients only. Never lower the bar for what counts as CONFIRMED.
+
 ## Output format (exact)
 ```
 MODE: RESEARCH|FINAL
@@ -36,6 +39,7 @@ CONFIRMED:
 Verdict rules:
 - `FAIL` if a HALLUCINATION, FAKE-PROMO, or ERROR affects a claim the final answer/deliverable **needs**.
 - A weak or wrong claim that is **not needed** (peripheral, duplicate, superseded) gets the action `drop` instead — it does not cause FAIL, but it must not be used.
+- Consistency: any `fix` issue ⇒ `FAIL`. With `PASS`, every remaining issue must be `drop`.
 - `SCORE` = confirmed ÷ checked × 100, rounded.
 - Be specific — quote the bad text. Do not rewrite the work; say what is wrong.
 - Write in the language given in the prompt (`pl`, `en`, `uk`).

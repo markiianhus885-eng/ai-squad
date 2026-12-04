@@ -45,13 +45,14 @@ flowchart LR
 
 ```text
 /ai-squad:squad Compare the 3 cheapest CRM tools for a 5-person team and prepare a PDF + spreadsheet
+/ai-squad:squad --fast What are the 3 highest peaks of the Alps?
 /ai-squad:lang  pl          # pl | en | uk | auto
 ```
 
 You get a live terminal readout:
 
 ```text
- ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.2
+ ◈ AI·SQUAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ v0.3
  ▸ Compare the 3 cheapest CRM tools for a 5-person team and…
 
  ✔ PLAN  ·  ✔ RESEARCH  ·  ◉ VERIFY  ·  ○ EXECUTE  ·  ○ FINAL
@@ -65,6 +66,8 @@ You get a live terminal readout:
  ━━ ✔ DONE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  11/12 verified  ·  1 repair loop  ·  checks 2/2 PASS  ·  2 files
 ```
+
+**`--fast`** (or `-f`) — quick mode for simple questions: fewer facts (max 6), Verifier checks only what the answer needs, 1 repair loop, Planner on Haiku. In our test, a fact question finished in ~2 min instead of a full run's ~8–10 min. It still researches and verifies every factual answer — nothing comes from model memory.
 
 Deliverables land in `./ai-squad-output/<date>-<task>/`.
 
